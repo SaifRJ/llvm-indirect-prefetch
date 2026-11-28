@@ -15,3 +15,12 @@ int matrix_sum(int *m, int rows, int cols) {
 }
 
 int no_loops(int a, int b) { return a + b; }
+
+int chained_sum(int *table, int *indices, int n) {
+    int sum = 0, j = 0;
+    for (int i = 0; i < n; i++) {
+        sum += table[indices[j]];
+        j = indices[j];
+    }
+    return sum;
+}
