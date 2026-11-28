@@ -16,5 +16,6 @@ add_definitions(${LLVM_DEFS})
 if(NOT LLVM_ENABLE_RTTI)
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti")
 endif()
-
-add_library(LoopCounter MODULE src/LoopCounter.cpp)
+add_library(IndirectPrefetch MODULE
+  src/IndirectPrefetchPass.cpp
+  src/IndirectAccess.cpp)
